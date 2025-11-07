@@ -34,8 +34,6 @@ int main(int argc, char *argv[]) {
 
     if (pid > 0) {  // 父进程（写数据）
         int src_fd;
-
-        // 关闭读端（父进程只写）
         close(fd[0]);
 
         // 打开源文件（只读）
@@ -60,7 +58,7 @@ int main(int argc, char *argv[]) {
     } else {        // 子进程（读数据）
         int dest_fd;
 
-        // 关闭写端（子进程只读）
+       // 关闭写端（子进程只读）
         close(fd[1]);
 
         // 打开目标文件（只写，不存在则创建，权限0644）
